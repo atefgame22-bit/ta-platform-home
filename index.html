@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة بطاطس للإنتاج</title>
+    <style>
+        :root {
+            --bg-dark: #111;
+            --card-bg: #1e1e1e;
+            --gold: #d4af37;
+            --text-light: #f0f0f0;
+            --radius: 12px;
+            --transition: 0.3s ease;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{
+            font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height:1.6;
+            direction: rtl;
+        }
+        header{
+            text-align:center;
+            padding:2rem 1rem;
+            background: linear-gradient(135deg, #2c2c2c, var(--bg-dark));
+        }
+        header h1{
+            font-size:2.5rem;
+            color: var(--gold);
+            margin-bottom:.5rem;
+        }
+        header p{
+            font-size:1.1rem;
+            color:#ccc;
+        }
+        .tools{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:1.5rem;
+            max-width:1200px;
+            margin:2rem auto;
+            padding:0 1rem;
+        }
+        .card{
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding:1.5rem;
+            box-shadow:0 4px 12px rgba(0,0,0,0.4);
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            transition:transform var(--transition),box-shadow var(--transition);
+        }
+        .card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 8px 20px rgba(0,0,0,0.6);
+        }
+        .card h2{
+            font-size:1.4rem;
+            color: var(--gold);
+            margin-bottom:.5rem;
+        }
+        .card p{
+            flex-grow:1;
+            margin-bottom:1rem;
+            color:#ddd;
+        }
+        .card a{
+            align-self:flex-start;
+            text-decoration:none;
+            background: var(--gold);
+            color:#111;
+            padding:.5rem 1rem;
+            border-radius:6px;
+            font-weight:bold;
+            transition:background var(--transition),color var(--transition);
+        }
+        .card a:hover{
+            background:#b8962a;
+            color:#fff;
+        }
+        .about{
+            background: #1a1a1a;
+            padding:2rem 1rem;
+            text-align:center;
+            margin-top:3rem;
+        }
+        .about h2{
+            font-size:2rem;
+            color: var(--gold);
+            margin-bottom:.5rem;
+        }
+        .about p{
+            max-width:800px;
+            margin:0 auto;
+            color:#ccc;
+            font-size:1.1rem;
+        }
+        footer{
+            text-align:center;
+            padding:1rem;
+            font-size:.9rem;
+            color:#777;
+        }
+        @media (max-width:600px){
+            header h1{font-size:2rem}
+            .about h2{font-size:1.6rem}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>منصة بطاطس للإنتاج</h1>
+    <p>أدوات ذكية لإنشاء قصص مصرية بالذكاء الاصطناعي</p>
+</header>
+
+<section class="tools">
+    <div class="card">
+        <h2>01 – سكريبت</h2>
+        <p>إنشاء نصوص قصصية متقنة تدور حول التراث المصري باستخدام الذكاء الاصطناعي.</p>
+        <a href="#">دخول الأداة</a>
+    </div>
+    <div class="card">
+        <h2>02 – توليد فيديو</h2>
+        <p>تحويل النص إلى فيديو بصور ومقاطع متحركة عالية الجودة.</p>
+        <a href="#">دخول الأداة</a>
+    </div>
+    <div class="card">
+        <h2>03 – أصوات</h2>
+        <p>اختيار صوت نسائي فصيح لتسجيل الحوارات وإضفاء طابع واقعي على القصة.</p>
+        <a href="#">دخول الأداة</a>
+    </div>
+    <div class="card">
+        <h2>04 – جودة</h2>
+        <p>تحسين جودة الفيديو والصوت لتصل إلى معايير البث الاحترافية.</p>
+        <a href="#">دخول الأداة</a>
+    </div>
+    <div class="card">
+        <h2>05 – دمج</h2>
+        <p>دمج جميع المكونات في فيديو نهائي جاهز للنشر على جميع المنصات.</p>
+        <a href="#">دخول الأداة</a>
+    </div>
+</section>
+
+<section class="about">
+    <h2>عن قناة بطاطس</h2>
+    <p>
+        قناة «بطاطس» تُقدّم قصصًا مصرية أصيلة تم إنتاجها بالكامل بالذكاء الاصطناعي.
+        هدفنا: 5 شورتات وفيديو طويل يوميًا، وصول إلى مليون مشاهدة لبدء تحقيق الأرباح.
+        نلتزم بجودة 9/10 قبل النشر، ونستخدم صوتًا نسائيًا فصيحًا لضمان تجربة مشاهدة مميزة.
+    </p>
+</section>
+
+<footer>
+    © 2026 فريق بطاطس – جميع الحقوق محفوظة
+</footer>
+
+</body>
+</html>
