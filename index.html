@@ -5,158 +5,209 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة بطاطس للإنتاج</title>
     <style>
-        :root {
-            --bg-dark: #111;
-            --card-bg: #1e1e1e;
-            --gold: #d4af37;
-            --text-light: #f0f0f0;
-            --radius: 12px;
-            --transition: 0.3s ease;
-        }
-        *{box-sizing:border-box;margin:0;padding:0}
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        *{box-sizing:border-box;margin:0;padding:0;}
         body{
-            font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            background:#0a0a0a;
+            color:#f0f0f0;
             line-height:1.6;
-            direction: rtl;
+            direction:rtl;
         }
+        a{color:#D4AF37;text-decoration:none;}
         header{
-            text-align:center;
+            background:#111;
             padding:2rem 1rem;
-            background: linear-gradient(135deg, #2c2c2c, var(--bg-dark));
+            text-align:center;
+            border-bottom:2px solid #333;
         }
         header h1{
             font-size:2.5rem;
-            color: var(--gold);
-            margin-bottom:.5rem;
+            font-weight:700;
+            color:#D4AF37;
         }
-        header p{
-            font-size:1.1rem;
-            color:#ccc;
-        }
-        .tools{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-            gap:1.5rem;
+        .container{
             max-width:1200px;
             margin:2rem auto;
             padding:0 1rem;
         }
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:1.5rem;
+            margin-bottom:3rem;
+        }
         .card{
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding:1.5rem;
-            box-shadow:0 4px 12px rgba(0,0,0,0.4);
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
-            transition:transform var(--transition),box-shadow var(--transition);
+            background:#1e1e1e;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.5);
+            transition:transform .3s;
         }
-        .card:hover{
-            transform:translateY(-6px);
-            box-shadow:0 8px 20px rgba(0,0,0,0.6);
-        }
-        .card h2{
-            font-size:1.4rem;
-            color: var(--gold);
-            margin-bottom:.5rem;
-        }
-        .card p{
-            flex-grow:1;
-            margin-bottom:1rem;
-            color:#ddd;
-        }
-        .card a{
-            align-self:flex-start;
-            text-decoration:none;
-            background: var(--gold);
-            color:#111;
-            padding:.5rem 1rem;
-            border-radius:6px;
-            font-weight:bold;
-            transition:background var(--transition),color var(--transition);
-        }
-        .card a:hover{
-            background:#b8962a;
-            color:#fff;
-        }
-        .about{
-            background: #1a1a1a;
-            padding:2rem 1rem;
-            text-align:center;
-            margin-top:3rem;
-        }
-        .about h2{
-            font-size:2rem;
-            color: var(--gold);
-            margin-bottom:.5rem;
-        }
-        .about p{
-            max-width:800px;
-            margin:0 auto;
-            color:#ccc;
-            font-size:1.1rem;
-        }
-        footer{
-            text-align:center;
+        .card:hover{transform:translateY(-5px);}
+        .card-header{
+            background:#2b2b2b;
             padding:1rem;
-            font-size:.9rem;
-            color:#777;
+            text-align:center;
+            font-weight:600;
+            font-size:1.2rem;
+            color:#D4AF37;
+        }
+        .card-body{
+            padding:1rem;
+            font-size:0.95rem;
+        }
+        .card-body p{
+            margin-bottom:1rem;
+        }
+        .card-body .btn{
+            display:inline-block;
+            background:#D4AF37;
+            color:#111;
+            padding:0.5rem 1rem;
+            border-radius:6px;
+            font-weight:600;
+            transition:background .3s;
+        }
+        .card-body .btn:hover{
+            background:#b8962c;
+        }
+        section{
+            margin-bottom:3rem;
+        }
+        .section-title{
+            font-size:2rem;
+            margin-bottom:1rem;
+            color:#D4AF37;
+            text-align:center;
+        }
+        .features, .about{
+            background:#151515;
+            padding:2rem;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.4);
+        }
+        .features ul{
+            list-style:none;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:1rem;
+        }
+        .features li{
+            background:#1e1e1e;
+            padding:1rem;
+            border-radius:8px;
+            text-align:center;
+        }
+        .features li span{
+            display:block;
+            font-size:1.4rem;
+            font-weight:600;
+            color:#D4AF37;
+            margin-bottom:0.5rem;
+        }
+        .floating-btn{
+            position:fixed;
+            bottom:20px;
+            left:20px;
+            background:#D4AF37;
+            color:#111;
+            padding:0.8rem 1.2rem;
+            border-radius:30px;
+            font-weight:600;
+            box-shadow:0 4px 12px rgba(0,0,0,0.5);
+            cursor:pointer;
+            transition:background .3s;
+            z-index:1000;
+        }
+        .floating-btn:hover{
+            background:#b8962c;
         }
         @media (max-width:600px){
-            header h1{font-size:2rem}
-            .about h2{font-size:1.6rem}
+            header h1{font-size:2rem;}
+            .section-title{font-size:1.6rem;}
         }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>منصة بطاطس للإنتاج</h1>
-    <p>أدوات ذكية لإنشاء قصص مصرية بالذكاء الاصطناعي</p>
+    <h1>منصة بطاطس للإنتاج – إبداع قصص مصرية بالذكاء الاصطناعي</h1>
 </header>
 
-<section class="tools">
-    <div class="card">
-        <h2>01 – سكريبت</h2>
-        <p>إنشاء نصوص قصصية متقنة تدور حول التراث المصري باستخدام الذكاء الاصطناعي.</p>
-        <a href="#">دخول الأداة</a>
-    </div>
-    <div class="card">
-        <h2>02 – توليد فيديو</h2>
-        <p>تحويل النص إلى فيديو بصور ومقاطع متحركة عالية الجودة.</p>
-        <a href="#">دخول الأداة</a>
-    </div>
-    <div class="card">
-        <h2>03 – أصوات</h2>
-        <p>اختيار صوت نسائي فصيح لتسجيل الحوارات وإضفاء طابع واقعي على القصة.</p>
-        <a href="#">دخول الأداة</a>
-    </div>
-    <div class="card">
-        <h2>04 – جودة</h2>
-        <p>تحسين جودة الفيديو والصوت لتصل إلى معايير البث الاحترافية.</p>
-        <a href="#">دخول الأداة</a>
-    </div>
-    <div class="card">
-        <h2>05 – دمج</h2>
-        <p>دمج جميع المكونات في فيديو نهائي جاهز للنشر على جميع المنصات.</p>
-        <a href="#">دخول الأداة</a>
-    </div>
-</section>
+<main class="container">
 
-<section class="about">
-    <h2>عن قناة بطاطس</h2>
-    <p>
-        قناة «بطاطس» تُقدّم قصصًا مصرية أصيلة تم إنتاجها بالكامل بالذكاء الاصطناعي.
-        هدفنا: 5 شورتات وفيديو طويل يوميًا، وصول إلى مليون مشاهدة لبدء تحقيق الأرباح.
-        نلتزم بجودة 9/10 قبل النشر، ونستخدم صوتًا نسائيًا فصيحًا لضمان تجربة مشاهدة مميزة.
-    </p>
-</section>
+    <!-- بطاقات الأدوات -->
+    <section class="cards">
+        <div class="card">
+            <div class="card-header">سكريبت</div>
+            <div class="card-body">
+                <p>إنشاء نصوص قصصية أصلية تتماشى مع التراث المصري وتستفيد من تقنيات الذكاء الاصطناعي.</p>
+                <a href="https://potato-platform.pages.dev/" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">توليد فيديو</div>
+            <div class="card-body">
+                <p>تحويل النص إلى فيديو احترافي مع مؤثرات بصرية وصوتية متقنة.</p>
+                <a href="https://potato-platform.pages.dev/" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">أصوات</div>
+            <div class="card-body">
+                <p>اختيار أصوات نسائية عربية عالية الجودة لتجسيد الشخصيات.</p>
+                <a href="https://potato-platform.pages.dev/" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">جودة</div>
+            <div class="card-body">
+                <p>ضبط دقة الفيديو، سرعة الإطار، وتنسيق الصوت لضمان أعلى معايير الجودة.</p>
+                <a href="https://potato-platform.pages.dev/" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">دمج</div>
+            <div class="card-body">
+                <p>دمج جميع العناصر في ملف فيديو نهائي جاهز للنشر على جميع المنصات.</p>
+                <a href="https://potato-platform.pages.dev/" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+    </section>
 
-<footer>
-    © 2026 فريق بطاطس – جميع الحقوق محفوظة
-</footer>
+    <!-- مميزات المنصة -->
+    <section class="features">
+        <h2 class="section-title">مميزات المنصة</h2>
+        <ul>
+            <li><span>⚡️ سرعة</span>إنتاج محتوى في دقائق معدودة.</li>
+            <li><span>🔒 أمان</span>حفظ حقوق الملكية الفكرية للقصص.</li>
+            <li><span>🎨 إبداع</span>قوالب تصميم فاخرة ومتنوعة.</li>
+            <li><span>🗣️ صوت</span>مكتبة أصوات عربية متقنة.</li>
+            <li><span>📈 تحليل</span>تقارير أداء الفيديوهات على جميع المنصات.</li>
+        </ul>
+    </section>
+
+    <!-- عن قناة بطاطس -->
+    <section class="about">
+        <h2 class="section-title">عن قناة بطاطس</h2>
+        <p>
+            قناة «بطاطس» هي الوجهة الرقمية لسرد القصص المصرية الأصيلة باستخدام الذكاء الاصطناعي. ننتج
+            5 شورتات وفيديو طويل يوميًا، نهدف إلى الوصول إلى مليون مشاهدة يوميًا لتحقيق ربح مستدام.
+            الجودة هي أولويتنا – كل فيديو يُنتج بدقة 1080p مع صوت نسائي واضح ومؤثرات بصرية فاخرة.
+        </p>
+        <p>
+            انضم إلى رحلتنا، شاركنا الإبداع، واجعل كل قصة تُحكى بأبهى صورة.
+        </p>
+    </section>
+
+</main>
+
+<!-- زر عائم -->
+<div class="floating-btn" onclick="window.open('https://zx-assistant-thigo3.vercel.app/','_blank')">
+    اسأل T_a
+</div>
 
 </body>
 </html>
